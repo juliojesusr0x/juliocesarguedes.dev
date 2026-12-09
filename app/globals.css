@@ -1,145 +1,69 @@
 @import "tailwindcss";
 
+/* Tokens follow DESIGN.md (Architectural Logic): midnight navy, one mint accent. */
 :root {
-  --background: #0a0a0b;
-  --foreground: #f4f1ea;
-  --on-surface: #f4f1ea;
-  --on-surface-variant: #9a9aa4;
-  --secondary: #ff7a1a;
-  --outline-variant: #3a3a44;
+  --background: #08132a;
+  --surface: #101b33;
+  --surface-high: #1f2942;
+  --foreground: #d9e2ff;
+  --muted: #b4b9c6;
+  --accent: #41e4c0;
+  --on-accent: #00382d;
+  --line: rgba(185, 199, 228, 0.16);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-high: var(--surface-high);
   --color-foreground: var(--foreground);
-  --color-on-surface: var(--on-surface);
-  --color-on-surface-variant: var(--on-surface-variant);
-  --color-secondary: var(--secondary);
-  --color-outline-variant: var(--outline-variant);
-  --font-sans: var(--font-bricolage), system-ui, sans-serif;
-  --font-display: var(--font-bricolage), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-marker: var(--font-marker), cursive;
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
-.backdrop {
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Faint blueprint grid behind the hero, 2-4% contrast as DESIGN.md asks. */
+.grid-bg {
   background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1.5px) 0 0 / 28px 28px,
-    radial-gradient(ellipse at 50% 40%, #1c1c1f, transparent 75%),
-    var(--background);
-}
-
-.neon-orange {
-  text-shadow:
-    0 0 6px rgba(255, 122, 26, 0.9),
-    0 0 22px rgba(255, 122, 26, 0.7),
-    0 0 60px rgba(255, 122, 26, 0.45);
-}
-
-.neon-white {
-  text-shadow:
-    0 0 4px rgba(255, 255, 255, 0.6),
-    0 0 22px rgba(255, 255, 255, 0.3);
-}
-
-.tilt {
-  transform: rotate(var(--tilt, 0deg));
-}
-
-@keyframes scribble {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.scribble path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.scribble path {
-  animation: scribble 0.9s 0.5s ease-out forwards;
+    linear-gradient(to right, rgba(185, 199, 228, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, rgba(185, 199, 228, 0.05) 1px, transparent 1px) 0 0 / 32px 32px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
 }
 
 @keyframes pulse-dot {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.7);
+    box-shadow: 0 0 0 0 rgba(65, 228, 192, 0.6);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(255, 122, 26, 0);
+    box-shadow: 0 0 0 6px rgba(65, 228, 192, 0);
   }
 }
 
 .live-dot {
-  animation: pulse-dot 1.8s ease-out infinite;
-}
-
-@keyframes wiggle {
-  25% {
-    transform: rotate(-10deg) scale(1.08);
-  }
-  75% {
-    transform: rotate(10deg) scale(1.08);
-  }
-}
-
-.wiggle:hover {
-  animation: wiggle 0.45s ease-in-out;
-}
-
-.sticker {
-  transform: rotate(var(--tilt, 0deg));
-  transition:
-    transform 0.25s cubic-bezier(0.2, 1.3, 0.4, 1),
-    border-color 0.2s,
-    box-shadow 0.2s;
-}
-
-.sticker:hover,
-.sticker:focus-within,
-.sticker[data-inked] {
-  transform: rotate(0deg) translateY(-4px) scale(1.02);
-  border-color: var(--secondary);
-  box-shadow: 0 12px 40px rgba(255, 122, 26, 0.28);
-}
-
-/* Under the marker: the highlighter's yellow instead of the accent orange. */
-.sticker[data-inked] {
-  border-color: #fdff32;
-  box-shadow: 0 0 0 2px #fdff32, 0 12px 40px rgba(253, 255, 50, 0.35);
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marquee 64s linear infinite;
-}
-
-.outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(244, 241, 234, 0.45);
+  animation: pulse-dot 2s ease-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
+  html {
+    scroll-behavior: auto;
+  }
+
   .live-dot {
     animation: none;
   }
-
-  .scribble path {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--on-surface);
-  font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-feature-settings: "rlig" 1, "calt" 1;
 }
