@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkedIn banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#08132a; --surface:#101b33; --fg:#d9e2ff; --muted:#b4b9c6; --accent:#41e4c0; --on-accent:#00382d; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { width:1584px; height:396px; overflow:hidden; background:var(--bg); }
+  .banner { position:relative; width:1584px; height:396px; font-family:Inter,sans-serif; color:var(--fg);
+    background:
+      linear-gradient(to right, rgba(185,199,228,.05) 1px, transparent 1px) 0 0/32px 32px,
+      linear-gradient(to bottom, rgba(185,199,228,.05) 1px, transparent 1px) 0 0/32px 32px,
+      radial-gradient(ellipse at 75% 40%, #112240 0%, transparent 65%),
+      var(--bg); }
+  svg.art { position:absolute; inset:0; }
+  .content { position:absolute; left:660px; top:0; height:396px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+  .eyebrow { font:600 13px 'Space Grotesk'; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+  h1 { font:700 60px/1 'Space Grotesk'; letter-spacing:-.02em; }
+  .role { font:600 30px/1.1 'Space Grotesk'; letter-spacing:-.01em; }
+  .role em { font-style:normal; color:var(--accent); }
+  .sub { font-size:19px; color:var(--muted); }
+  .sub i { font-style:normal; color:var(--accent); margin:0 10px; }
+  .row { display:flex; align-items:center; gap:12px; margin-top:8px; }
+  .chip { border:1px solid rgba(185,199,228,.3); padding:7px 12px; font:600 12px 'Space Grotesk'; letter-spacing:.1em; text-transform:uppercase; background:rgba(16,27,51,.8); }
+  .cmd { margin-left:14px; border:1px solid var(--accent); padding:9px 18px; font:500 17px 'Space Grotesk'; color:var(--accent); background:rgba(65,228,192,.08); }
+  .cmd b { color:var(--fg); font-weight:600; margin-right:10px; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <svg class="art" width="1584" height="396" viewBox="0 0 1584 396" fill="none" aria-hidden="true">
+    <g stroke="#b9c7e4" stroke-opacity=".28" stroke-width="1">
+      <circle cx="120" cy="250" r="140"/>
+      <circle cx="120" cy="250" r="210" stroke-dasharray="5 7" stroke-opacity=".18"/>
+      <line x1="120" y1="0" x2="120" y2="396"/>
+      <line x1="120" y1="180" x2="600" y2="180"/>
+    </g>
+    <g fill="#41e4c0">
+      <circle cx="120" cy="110" r="5"/>
+      <circle cx="420" cy="180" r="5"/>
+      <circle cx="600" cy="180" r="9"/>
+      <circle cx="600" cy="180" r="18" fill-opacity=".15"/>
+      <circle cx="632" cy="180" r="3"/>
+    </g>
+    <g stroke="#41e4c0" stroke-opacity=".5"><line x1="1380" y1="46" x2="1584" y2="46"/><line x1="1560" y1="26" x2="1560" y2="66"/></g>
+  </svg>
+  <div class="content">
+    <p class="eyebrow">Commercial web applications</p>
+    <h1>Júlio César Guedes</h1>
+    <p class="role">Senior <em>Full Stack</em> Engineer</p>
+    <p class="sub">Frontend Architecture<i>·</i>Backend Systems<i>·</i>System Design<i>·</i>AI</p>
+    <div class="row">
+      <span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span>
+      <span class="cmd"><b>&gt;</b>juliocesarguedes.dev</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -37,6 +37,33 @@ export const site = {
     "Docker",
     "CI/CD",
   ],
+  headline: "Commercial web applications that are fast, reliable and built to scale.",
+  stats: [
+    { value: "17+", label: "years building for the web" },
+    { value: "500+", label: "client websites migrated to modern stacks" },
+  ],
+  services: [
+    {
+      title: "Frontend architecture",
+      description:
+        "React, Next.js and TypeScript applications with reusable design systems, SSR and SEO done right.",
+    },
+    {
+      title: "Backend systems",
+      description:
+        "APIs and data models in Node.js and PostgreSQL, with event-driven pieces on AWS when the load calls for it.",
+    },
+    {
+      title: "Performance and SEO",
+      description:
+        "Migrations and rewrites that cut load times and lift search visibility on complex, high-traffic platforms.",
+    },
+    {
+      title: "AI-powered products",
+      description:
+        "Practical AI features inside real products, such as generated audio and automated form filling.",
+    },
+  ],
   email: "juliocg22@gmail.com",
   social: {
     linkedin: "https://www.linkedin.com/in/julioguedes",

@@ -10,8 +10,8 @@ export default function Image() {
     (
       <div
         style={{
-          background: "#fafaf9",
-          color: "#1c1917",
+          background: "#08132a",
+          color: "#d9e2ff",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -26,7 +26,7 @@ export default function Image() {
           style={{
             marginTop: 16,
             fontSize: 24,
-            color: "#44403c",
+            color: "#41e4c0",
             textAlign: "center",
             maxWidth: 900,
           }}
@@ -37,7 +37,7 @@ export default function Image() {
           style={{
             marginTop: 12,
             fontSize: 18,
-            color: "#78716c",
+            color: "#b4b9c6",
           }}
         >
           {site.subtitleLine}

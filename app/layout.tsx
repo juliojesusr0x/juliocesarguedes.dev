@@ -1,30 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Bricolage_Grotesque, Instrument_Serif, Permanent_Marker } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-});
-
-const permanentMarker = Permanent_Marker({
-  variable: "--font-marker",
-  subsets: ["latin"],
-  weight: "400",
 });
 
 const title = `${site.name} | ${site.role}`;
 const description =
-  "Senior Full Stack Engineer: frontend architecture, system design, and AI (React, TypeScript, Node.js, PostgreSQL). Portfolio: live enterprise work and projects in progress—Blueticket, Potássio do Brasil, Terço App, Resumin.site.";
+  "Senior Full Stack Engineer building commercial web applications: frontend architecture, backend systems and AI features (React, TypeScript, Node.js, PostgreSQL). 17+ years of experience. Selected work: Blueticket, Potássio do Brasil, Terço App.";
 
 export const metadata: Metadata = {
   title,
@@ -47,7 +39,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0a0b",
+  themeColor: "#08132a",
 };
 
 export default function RootLayout({
@@ -58,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${bricolage.variable} ${instrumentSerif.variable} ${permanentMarker.variable} antialiased`}
+        className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
       >
         {children}
         <Script

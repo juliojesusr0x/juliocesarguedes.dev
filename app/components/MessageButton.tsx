@@ -38,7 +38,7 @@ async function loadSession(): Promise<Session | null> {
 const FALLBACK_ERROR = "Couldn't send that right now. Please try again, or use one of the links below.";
 
 const fieldClass =
-  "w-full rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
+  "w-full rounded-sm border border-line bg-background px-4 py-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 type Status = "idle" | "sending" | "sent";
 
@@ -116,13 +116,10 @@ function MessageDialog({ onClose }: { onClose: () => void }) {
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto w-[min(92vw,30rem)] rounded-3xl border border-white/15 bg-neutral-950 p-5 text-left text-white shadow-[0_20px_80px_rgba(0,0,0,0.8)] backdrop:bg-black/70 backdrop:backdrop-blur-sm sm:p-7"
+      className="m-auto w-[min(92vw,30rem)] rounded-sm border border-line bg-surface p-5 text-left text-foreground shadow-[0_20px_80px_rgba(0,0,0,0.6)] backdrop:bg-black/70 backdrop:backdrop-blur-sm sm:p-7"
     >
-      <h2 id={titleId} className="text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">
-        Send me a{" "}
-        <em className="font-serif text-[1.2em] font-normal normal-case italic text-secondary">
-          message
-        </em>
+      <h2 id={titleId} className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+        Send a message
       </h2>
 
       {status === "sent" ? (
@@ -133,14 +130,14 @@ function MessageDialog({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="self-start rounded-full bg-secondary px-6 py-3 font-extrabold uppercase tracking-tight text-black transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+            className="self-start rounded-sm bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Close
           </button>
         </div>
       ) : (
         <form onSubmit={submit} className="mt-4 flex flex-col gap-4">
-          <p className="text-on-surface-variant">It goes straight to my inbox.</p>
+          <p className="text-muted">It goes straight to my inbox.</p>
           <label className="flex flex-col gap-1.5 text-sm font-semibold">
             Your name
             <input
@@ -189,53 +186,53 @@ function MessageDialog({ onClose }: { onClose: () => void }) {
             />
           ) : null}
           {unavailable ? (
-            <p role="alert" className="rounded-2xl border border-secondary/60 px-4 py-3 text-sm">
+            <p role="alert" className="rounded-sm border border-accent/60 px-4 py-3 text-sm">
               {UNAVAILABLE}
             </p>
           ) : null}
           {checkBroken ? (
-            <p role="alert" className="rounded-2xl border border-secondary/60 px-4 py-3 text-sm">
+            <p role="alert" className="rounded-sm border border-accent/60 px-4 py-3 text-sm">
               {CHECK_UNAVAILABLE}
             </p>
           ) : null}
 
           {error ? (
-            <p role="alert" className="rounded-2xl border border-secondary/60 px-4 py-3 text-sm">
+            <p role="alert" className="rounded-sm border border-accent/60 px-4 py-3 text-sm">
               {error}
             </p>
           ) : null}
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="submit"
-              disabled={status === "sending" || !token || (siteKey !== "" && !challenge)}
-              className="rounded-full bg-secondary px-6 py-3 font-extrabold uppercase tracking-tight text-black transition-colors hover:bg-white disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
-            >
-              {status === "sending" ? "Sending…" : "Send"}
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              className="rounded-full border border-white/15 px-6 py-3 font-semibold transition-colors hover:border-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+              className="rounded-sm border border-line px-6 py-3 font-semibold transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Cancel
             </button>
+            <button
+              type="submit"
+              disabled={status === "sending" || !token || (siteKey !== "" && !challenge)}
+              className="rounded-sm bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-white disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {status === "sending" ? "Sending…" : "Send"}
+            </button>
           </div>
 
-          <p className="text-sm text-on-surface-variant">
+          <p className="text-sm text-muted">
             Or reach me directly:{" "}
             <a
               href={site.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white underline decoration-secondary underline-offset-4 hover:text-secondary"
+              className="text-foreground underline decoration-accent underline-offset-4 hover:text-accent"
             >
               LinkedIn
             </a>
             {" · "}
             <a
               href={`mailto:${site.email}`}
-              className="text-white underline decoration-secondary underline-offset-4 hover:text-secondary"
+              className="text-foreground underline decoration-accent underline-offset-4 hover:text-accent"
             >
               {site.email}
             </a>
@@ -247,34 +244,24 @@ function MessageDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** Round icon button (styled by the caller to match its siblings) that opens the message form. */
-export function MessageButton({ className }: { className: string }) {
+/** Button (styled by the caller) that opens the message form. */
+export function MessageButton({
+  className,
+  children,
+}: {
+  className: string;
+  children: React.ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button
         type="button"
-        aria-label="Send me a message"
         aria-haspopup="dialog"
-        title="Send me a message"
         className={className}
         onClick={() => setOpen(true)}
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width={22}
-          height={22}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
-        >
-          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-          <path d="M8 12h.01M12 12h.01M16 12h.01" />
-        </svg>
+        {children}
       </button>
       {open ? <MessageDialog onClose={() => setOpen(false)} /> : null}
     </>
